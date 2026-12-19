@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "StreamChannel": {
+      "title": "StreamChannel",
+      "description": "A user-saved m3u8 football match or sports channel stream with optional custom HTTP headers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the football match or sports channel."
+        },
+        "url": {
+          "type": "string",
+          "description": "HTTP or HTTPS HLS (.m3u8) stream URL."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MATCH", "SPORTS", "UCL", "LOCAL", "OTHER"],
+          "description": "Stream category identifier."
+        },
+        "userAgent": {
+          "type": "string",
+          "description": "Optional custom User-Agent HTTP header."
+        },
+        "referer": {
+          "type": "string",
+          "description": "Optional custom Referer HTTP header."
+        },
+        "origin": {
+          "type": "string",
+          "description": "Optional custom Origin HTTP header."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Optional channel logo image URL."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the channel is marked as favorite."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional match notes or stream tip."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "url", "category", "favorite", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "A recently watched m3u8 stream entry owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the watched match or channel."
+        },
+        "url": {
+          "type": "string",
+          "description": "HTTP or HTTPS HLS (.m3u8) stream URL."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MATCH", "SPORTS", "UCL", "LOCAL", "OTHER"],
+          "description": "Stream category identifier."
+        },
+        "userAgent": {
+          "type": "string",
+          "description": "Optional custom User-Agent HTTP header."
+        },
+        "referer": {
+          "type": "string",
+          "description": "Optional custom Referer HTTP header."
+        },
+        "origin": {
+          "type": "string",
+          "description": "Optional custom Origin HTTP header."
+        },
+        "lastPlayedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last playback; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "url", "category", "lastPlayedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/StreamChannel" },
+      "description": "Per-user saved m3u8 football match and sports channel streams."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "Per-user recently watched m3u8 streams."
+    }
+  }
+}

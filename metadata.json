@@ -1,0 +1,6 @@
+{
+  "name": "كورة لايف",
+  "description": "تطبيق لمشاهدة مباريات كرة القدم عبر روابط m3u8 مع مشغل HLS متطور ومساعد ذكي لتحليل المباريات والروابط.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
